@@ -23,7 +23,7 @@ const MultiRegistration = () => {
       icon: 'solar:square-academic-cap-bold-duotone',
       color: 'text-blue-600',
       bgColor: 'bg-blue-50',
-      component: <GeneralProgramForm />
+      component: GeneralProgramForm
     },
     {
       id: 'summer',
@@ -38,7 +38,7 @@ const MultiRegistration = () => {
       icon: 'solar:sun-fog-bold-duotone',
       color: 'text-emerald-600',
       bgColor: 'bg-emerald-50',
-      component: <SummerCampForm />
+      component: SummerCampForm
     },
     {
       id: 'school',
@@ -53,7 +53,7 @@ const MultiRegistration = () => {
       icon: 'solar:buildings-bold-duotone',
       color: 'text-orange-600',
       bgColor: 'bg-orange-50',
-      component: <SchoolForm />
+      component: SchoolForm
     }
   ]
 
@@ -129,7 +129,10 @@ const MultiRegistration = () => {
               </div>
             </div>
 
-            {forms.find(f => f.id === selectedForm)?.component}
+            {(() => {
+              const SelectedFormComp = forms.find(f => f.id === selectedForm)?.component;
+              return SelectedFormComp ? <SelectedFormComp /> : null;
+            })()}
           </motion.div>
         )}
       </AnimatePresence>

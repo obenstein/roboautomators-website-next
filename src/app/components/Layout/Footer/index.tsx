@@ -28,8 +28,8 @@ const Footer = () => {
     <footer className='bg-[#094e80] pt-24 pb-12 relative overflow-hidden border-t border-white/10'>
       {/* Abstract Background Accents */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
-        <div className="absolute -top-[10%] -left-[5%] w-[40%] h-[40%] bg-blue-300/10 blur-[100px] rounded-full" />
-        <div className="absolute bottom-[10%] -right-[5%] w-[35%] h-[35%] bg-cyan-400/10 blur-[120px] rounded-full" />
+        <div className="absolute -top-[10%] -left-[5%] w-[40%] h-[40%] bg-blue-300/10 blur-[50px] rounded-full" style={{ contain: 'strict' }} />
+        <div className="absolute bottom-[10%] -right-[5%] w-[35%] h-[35%] bg-cyan-400/10 blur-[60px] rounded-full" style={{ contain: 'strict' }} />
       </div>
  
        <div className='container relative z-10'>

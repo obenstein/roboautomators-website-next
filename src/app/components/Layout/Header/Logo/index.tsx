@@ -9,7 +9,7 @@ const Logo: React.FC = () => {
         alt="RoboAutomators Logo"
         width={200}
         height={200}
-        className="object-contain"
+        className="object-contain w-36 sm:w-48 h-auto"
         quality={100}
         priority
       />

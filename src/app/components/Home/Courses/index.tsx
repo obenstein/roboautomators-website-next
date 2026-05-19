@@ -50,7 +50,6 @@ const Courses = () => {
             courseDetail.map((course, index) => (
               <motion.div
                 key={index}
-                layout
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl transition-all border border-gray-100 flex flex-col"

@@ -132,7 +132,7 @@ const Header: React.FC = () => {
       }`}>
       <div>
         <div className='container mx-auto max-w-7xl px-4 flex items-center justify-between'>
-          <div className="hidden lg:block">
+          <div className="block">
             <Logo />
           </div>
         <nav className='hidden lg:flex grow items-center gap-8 justify-start ml-14'>
@@ -228,7 +228,7 @@ const Header: React.FC = () => {
             navbarOpen ? 'translate-x-0' : 'translate-x-full'
           } z-50 flex flex-col`}>
           <div className='flex items-center justify-between p-6 border-b border-gray-50'>
-            <div className="hidden lg:block">
+            <div className="block">
               <Logo />
             </div>
             <button
