@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import Header from "@/app/components/Layout/Header";
 import Footer from "@/app/components/Layout/Footer";
 import ScrollToTop from "@/app/components/ScrollToTop";
-import FloatingWhatsApp from "@/app/components/FloatingWhatsApp";
+// import FloatingWhatsApp from "@/app/components/FloatingWhatsApp";
 import Aoscompo from "@/utils/aos";
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export default function RootLayout({
             {children}
             <Footer />
           </Aoscompo>
-          <FloatingWhatsApp />
+          {/* <FloatingWhatsApp /> */}
           <ScrollToTop />
       </body>
     </html>
