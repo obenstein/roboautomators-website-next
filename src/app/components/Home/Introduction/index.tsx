@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion'
 import { Icon } from '@iconify/react'
 import { useState } from 'react'
+import Portal from '../../Common/Portal'
 
 const Introduction = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -110,23 +111,25 @@ const Introduction = () => {
 
       {/* Video Modal — video element only mounts AFTER user taps play */}
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4">
-          <button 
-            onClick={() => setIsOpen(false)}
-            className="absolute top-10 right-10 text-white hover:text-primary transition-colors"
-          >
-            <Icon icon="solar:close-circle-bold" className="text-4xl" />
-          </button>
-          <div className="w-full max-w-5xl aspect-video bg-gray-800 rounded-3xl overflow-hidden shadow-2xl">
-            <video 
-              src="https://kxl8iryehy.ufs.sh/f/7QpEUw0I9VQw7xIkuj0I9VQwzJvbSW6XUeMlhTtipjkRHNox" 
-              className="w-full h-full" 
-              controls 
-              autoPlay
-              playsInline
-            />
+        <Portal>
+          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4">
+            <button 
+              onClick={() => setIsOpen(false)}
+              className="absolute top-10 right-10 text-white hover:text-primary transition-colors"
+            >
+              <Icon icon="solar:close-circle-bold" className="text-4xl" />
+            </button>
+            <div className="w-full max-w-5xl aspect-video bg-gray-800 rounded-3xl overflow-hidden shadow-2xl">
+              <video 
+                src="https://kxl8iryehy.ufs.sh/f/7QpEUw0I9VQw7xIkuj0I9VQwzJvbSW6XUeMlhTtipjkRHNox" 
+                className="w-full h-full" 
+                controls 
+                autoPlay
+                playsInline
+              />
+            </div>
           </div>
-        </div>
+        </Portal>
       )}
     </section>
   )

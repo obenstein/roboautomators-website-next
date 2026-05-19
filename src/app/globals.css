@@ -87,7 +87,7 @@
        scroll container on iOS which can conflict with fixed/sticky elements
        and cause layout thrashing or crash the renderer. */
     overflow-x: clip;
-    -webkit-overflow-scrolling: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   html {
@@ -275,8 +275,6 @@
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    transform: translateZ(0);
-    will-change: transform;
   }
 
   .glass-dark {
@@ -284,8 +282,6 @@
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    transform: translateZ(0);
-    will-change: transform;
   }
   
   .glass-premium {
@@ -294,18 +290,12 @@
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.3);
     box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
-    transform: translateZ(0);
-    will-change: transform;
   }
   
   .glass-card {
     background: rgba(255, 255, 255, 0.95);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.5);
     box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
-    transform: translateZ(0);
-    will-change: transform;
   }
   
   .glass-gradient {
@@ -313,8 +303,6 @@
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.25);
-    transform: translateZ(0);
-    will-change: transform;
   }
 
   /* Gradient Utilities */
@@ -335,7 +323,6 @@
   /* Hover Effects */
   .hover-lift {
     transition: transform 0.3s var(--ease-premium), box-shadow 0.3s var(--ease-premium);
-    will-change: transform;
   }
   .hover-lift:hover    { transform: translateY(-8px); box-shadow: var(--shadow-card-hover); }
   .hover-lift-sm:hover { transform: translateY(-4px); box-shadow: var(--shadow-premium); }
@@ -343,7 +330,6 @@
 
   .hover-scale {
     transition: transform 0.3s var(--ease-premium);
-    will-change: transform;
   }
   .hover-scale:hover    { transform: scale(1.05); }
   .hover-scale-sm:hover { transform: scale(1.02); }
@@ -354,8 +340,6 @@
     position: relative;
     overflow: hidden;
     transition: all 0.3s var(--ease-premium);
-    transform: translateZ(0);     /* GPU layer prevents shimmer repaints */
-    will-change: transform;
   }
   
   .btn-premium::before {

@@ -13,7 +13,6 @@ const FloatingWhatsApp = () => {
       animate={{ scale: 1, opacity: 1 }}
       transition={{ delay: 1, duration: 0.5, type: 'spring' }}
       className="fixed bottom-6 left-6 z-[9999]"
-      style={{ willChange: 'transform' }}
     >
       <a
         href={whatsappUrl}
@@ -21,11 +20,8 @@ const FloatingWhatsApp = () => {
         rel="noopener noreferrer"
         className="group relative flex items-center justify-center"
       >
-        {/* FIX: Scoped the ping animation — added contain:strict so the
-            browser doesn't repaint the whole screen on each pulse frame */}
         <span
           className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75 animate-ping"
-          style={{ contain: 'strict' }}
         ></span>
         
         {/* FIX: Removed group-hover:rotate-12 — rotation + scale together

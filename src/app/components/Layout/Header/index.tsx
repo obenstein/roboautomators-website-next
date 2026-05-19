@@ -126,7 +126,7 @@ const Header: React.FC = () => {
 
   return (
     <header
-      style={{ willChange: 'transform', isolation: 'isolate' }}
+      style={{ isolation: 'isolate' }}
       className={`fixed top-0 z-40 w-full transition-all duration-300 ease-in-out ${
         sticky ? 'shadow-lg bg-white/95 backdrop-blur-sm py-4' : 'shadow-none py-4 bg-black/60 backdrop-blur-sm'
       }`}>

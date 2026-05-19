@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Icon } from '@iconify/react'
+import Portal from '../../Common/Portal'
 
 const VideoTestimonial = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -65,37 +66,39 @@ const VideoTestimonial = () => {
       {/* Lightbox — video element only mounts after user taps */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className='fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/98 p-4 sm:p-8'
-            onClick={() => setIsOpen(false)}
-          >
+          <Portal>
             <motion.div
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className='relative w-full max-w-5xl aspect-video rounded-[2.5rem] overflow-hidden shadow-2xl'
-              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className='fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/98 p-4 sm:p-8'
+              onClick={() => setIsOpen(false)}
             >
-              <video
-                className='w-full h-full object-contain bg-black'
-                src='https://kxl8iryehy.ufs.sh/f/7QpEUw0I9VQw3qHMqqr7bCXF1dG4BtVMu67eNmT8zaxIOoc3'
-                controls
-                autoPlay
-                playsInline
-              />
-              <motion.button
-                whileHover={{ scale: 1.1, rotate: 90 }}
-                whileTap={{ scale: 0.9 }}
-                className='absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors'
-                onClick={() => setIsOpen(false)}
+              <motion.div
+                initial={{ scale: 0.9, opacity: 0, y: 20 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                exit={{ scale: 0.9, opacity: 0, y: 20 }}
+                className='relative w-full max-w-5xl aspect-video rounded-[2.5rem] overflow-hidden shadow-2xl'
+                onClick={(e) => e.stopPropagation()}
               >
-                <Icon icon='solar:close-bold' className='text-2xl' />
-              </motion.button>
+                <video
+                  className='w-full h-full object-contain bg-black'
+                  src='https://kxl8iryehy.ufs.sh/f/7QpEUw0I9VQw3qHMqqr7bCXF1dG4BtVMu67eNmT8zaxIOoc3'
+                  controls
+                  autoPlay
+                  playsInline
+                />
+                <motion.button
+                  whileHover={{ scale: 1.1, rotate: 90 }}
+                  whileTap={{ scale: 0.9 }}
+                  className='absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors'
+                  onClick={() => setIsOpen(false)}
+                >
+                  <Icon icon='solar:close-bold' className='text-2xl' />
+                </motion.button>
+              </motion.div>
             </motion.div>
-          </motion.div>
+          </Portal>
         )}
       </AnimatePresence>
     </div>
