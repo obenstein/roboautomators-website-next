@@ -1,18 +1,27 @@
 'use client'
+import { useEffect, useState } from 'react'
 import { Icon } from '@iconify/react'
-import { motion } from 'framer-motion'
 
 const FloatingWhatsApp = () => {
   const phoneNumber = '923073744526'
   const message = 'Hello RoboAutomators! I have a question about your courses.'
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`
 
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    // Small delay to match the previous 1s framer delay
+    const timer = setTimeout(() => {
+      setMounted(true)
+    }, 1000)
+    return () => clearTimeout(timer)
+  }, [])
+
   return (
-    <motion.div
-      initial={{ scale: 0, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      transition={{ delay: 1, duration: 0.5, type: 'spring' }}
-      className="fixed bottom-6 left-6 z-[9999]"
+    <div
+      className={`fixed bottom-6 left-6 z-[9999] transition-all duration-500 ease-out origin-bottom-left ${
+        mounted ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
+      }`}
     >
       <a
         href={whatsappUrl}
@@ -24,9 +33,6 @@ const FloatingWhatsApp = () => {
           className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75 animate-ping"
         ></span>
         
-        {/* FIX: Removed group-hover:rotate-12 — rotation + scale together
-            force a matrix transform recalculation on every hover event.
-            Scale alone is sufficient and much cheaper. */}
         <div className="relative bg-white text-gray-900 p-4 rounded-full shadow-2xl transition-transform duration-300 group-hover:scale-110 flex items-center gap-3 border border-gray-100">
           <Icon icon="logos:whatsapp-icon" className="text-3xl" />
           <span className="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-500 ease-in-out font-bold">
@@ -39,7 +45,7 @@ const FloatingWhatsApp = () => {
           Questions? We&apos;re online!
         </div>
       </a>
-    </motion.div>
+    </div>
   )
 }
 

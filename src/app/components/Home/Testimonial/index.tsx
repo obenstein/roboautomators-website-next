@@ -103,13 +103,8 @@ const Testimonial = () => {
               ))
             : testimonial.map((items, i) => (
                 <div key={i} className='px-3'>
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                    whileHover={{ y: -5 }}
-                    className='glass-card m-2 pt-8 px-8 pb-10 text-center rounded-2xl hover:shadow-2xl transition-all duration-300 h-full'
+                  <div
+                    className='glass-card m-2 pt-8 px-8 pb-10 text-center rounded-2xl hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 h-full'
                   >
                     <div className="relative z-0 flex justify-center items-center mb-4">
                       <div className='relative'>
@@ -135,7 +130,7 @@ const Testimonial = () => {
                     <p className='text-base text-gray-700 leading-relaxed italic'>
                       &quot;{items.detail}&quot;
                     </p>
-                  </motion.div>
+                  </div>
                 </div>
               ))}
         </Slider>
