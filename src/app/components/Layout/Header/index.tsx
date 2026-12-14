@@ -10,6 +10,7 @@ import { Icon } from '@iconify/react/dist/iconify.js'
 import { HeaderItem } from '@/app/types/menu'
 import Link from 'next/link'
 import { motion, AnimatePresence } from "framer-motion";
+import { LMS_URL } from '@/app/config/links'
 
 const Header: React.FC = () => {
   const [headerData, setHeaderData] = useState<HeaderItem[]>([])
@@ -168,6 +169,17 @@ const Header: React.FC = () => {
                 </div>
               </div>
             )}
+               <a
+                href={LMS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`hidden sm:flex flex-shrink-0 items-center gap-2 font-bold text-sm md:text-lg whitespace-nowrap transition-colors hover:text-primary ${
+                  sticky ? 'text-black' : 'text-white'
+                }`}
+              >
+                <Icon icon="solar:square-academic-cap-bold-duotone" className="text-xl md:text-2xl" />
+                LMS Login
+              </a>
                <Link href="/registration" className="hidden sm:flex flex-shrink-0">
                 <motion.button
                   whileHover={{ scale: 1.05 }}
@@ -243,6 +255,12 @@ const Header: React.FC = () => {
               <MobileHeaderLink key={index} item={item} activeSection={activeSection} />
             ))}
             <div className='mt-8 flex flex-col gap-4 w-full'>
+              <a href={LMS_URL} target="_blank" rel="noopener noreferrer" onClick={() => setNavbarOpen(false)}>
+                <span className='w-full border-2 border-primary text-primary px-6 py-4 rounded-2xl font-bold flex items-center justify-center gap-2 active:scale-95 transition-all'>
+                  <Icon icon="solar:square-academic-cap-bold-duotone" className="text-2xl" />
+                  LMS Login
+                </span>
+              </a>
               <Link href="/registration" onClick={() => setNavbarOpen(false)}>
                 <button className='w-full bg-primary text-black px-6 py-4 rounded-2xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-all'>
                   <Icon icon="solar:pen-new-square-bold-duotone" className="text-2xl" />

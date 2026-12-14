@@ -4,7 +4,6 @@ import { Icon } from '@iconify/react'
 import { motion, AnimatePresence } from 'framer-motion'
 import SchoolForm from './Forms/SchoolForm'
 import GeneralProgramForm from './Forms/GeneralProgramForm'
-import SummerCampForm from './Forms/SummerCampForm'
 
 const MultiRegistration = () => {
   const [selectedForm, setSelectedForm] = useState<string | null>(null)
@@ -15,7 +14,7 @@ const MultiRegistration = () => {
       title: 'Online Robotics Course',
       description: 'Online & After-School courses for young innovators.',
       details: [
-        'Interactive live/recorded sessions',
+        'Interactive live/recorded sessions on our LMS',
         'Hands-on coding & hardware platform',
         'Direct mentor coaching & support'
       ],
@@ -24,21 +23,6 @@ const MultiRegistration = () => {
       color: 'text-blue-600',
       bgColor: 'bg-blue-50',
       component: GeneralProgramForm
-    },
-    {
-      id: 'summer',
-      title: 'Summer Camp 2026',
-      description: 'Intensive 4-week seasonal workshops.',
-      details: [
-        'Team competitions & projects',
-        'All equipment provided on-site',
-        'Project showcases & certification'
-      ],
-      fee: 'PKR 12,000 (Full Camp)',
-      icon: 'solar:sun-fog-bold-duotone',
-      color: 'text-emerald-600',
-      bgColor: 'bg-emerald-50',
-      component: SummerCampForm
     },
     {
       id: 'school',
@@ -66,7 +50,7 @@ const MultiRegistration = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8"
+            className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto"
           >
             {forms.map((form) => (
               <div

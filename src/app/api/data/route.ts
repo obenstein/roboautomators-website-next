@@ -221,8 +221,9 @@ const FooterLinkData: FooterLinkType[] = [
     links: [
       { label: 'Home', href: '/#Home' },
       { label: 'Registration', href: '/registration' },
-      { label: 'Products', href: '/#products' },
-      { label: 'Media', href: '/#media' },
+      { label: 'Products', href: '/#courses-section' },
+      { label: 'Media', href: '/#highlights-section' },
+      { label: 'LMS Login', href: 'https://lms.roboautomators.com/' },
       { label: 'About Us', href: '/#about-us' },
     ],
   },
@@ -241,6 +242,7 @@ const FooterLinkData: FooterLinkType[] = [
       { label: '+92 307 3744526', href: 'https://wa.me/923073744526' },
       { label: 'Email: roboautomators@gmail.com', href: 'mailto:roboautomators@gmail.com' },
       { label: 'Location: Office # 11 Mezzanine floor, Crown Heights, Block 4, Gulshan-e-Iqbal, Karachi', href: '/#about-us' },
+      { label: 'Location: RoboAutomators, Gulshan-e-Iqbal Block-6, Karachi', href: '/#about-us' },
     ],
   },
 ]
