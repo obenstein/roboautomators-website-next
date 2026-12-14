@@ -8,9 +8,7 @@ import Courses from "@/app/components/Home/Courses";
 import Companies from "@/app/components/Home/Companies";
 
 import Testimonial from "@/app/components/Home/Testimonial";
-import Newsletter from "@/app/components/Home/Newsletter";
 
-import ContactForm from "./components/Contact/Form";
 import PartnerCompanies from "./components/Home/Partners";
 import Highlights from "./components/Home/Highlights";
 
@@ -30,8 +28,6 @@ export default function Home() {
       {/* <Mentor />    */}
       <Companies />
       <Testimonial />
-      {/* <ContactForm /> */}
-      {/* <Newsletter /> */}
     </main>
   );
 }

@@ -230,19 +230,19 @@ const FooterLinkData: FooterLinkType[] = [
   {
     section: 'Support',
     links: [
-      { label: 'Help center', href: '/' },
-      { label: 'Terms of service', href: '/' },
-      { label: 'Legal', href: '/' },
-      { label: 'Privacy Policy', href: '/' },
+      { label: 'Chat on WhatsApp', href: 'https://wa.me/923073744526' },
+      { label: 'Email us', href: 'mailto:roboautomators@gmail.com' },
+      { label: 'Shop products', href: '/products' },
+      { label: 'Your cart', href: '/cart' },
     ],
   },
   {
     section: 'Contact Us',
     links: [
       { label: '+92 307 3744526', href: 'https://wa.me/923073744526' },
-      { label: 'Email: roboautomators@gmail.com', href: 'mailto:roboautomators@gmail.com' },
-      { label: 'Location: Office # 11 Mezzanine floor, Crown Heights, Block 4, Gulshan-e-Iqbal, Karachi', href: '/#about-us' },
-      { label: 'Location: RoboAutomators, Gulshan-e-Iqbal Block-6, Karachi', href: '/#about-us' },
+      { label: 'roboautomators@gmail.com', href: 'mailto:roboautomators@gmail.com' },
+      { label: 'Office # 11, Mezzanine Floor, Crown Heights, Block 4, Gulshan-e-Iqbal, Karachi', href: 'https://www.google.com/maps/search/?api=1&query=Crown+Heights+Block+4+Gulshan-e-Iqbal+Karachi' },
+      { label: 'RoboAutomators, Block 6, Gulshan-e-Iqbal, Karachi', href: 'https://www.google.com/maps/search/?api=1&query=RoboAutomators+Gulshan-e-Iqbal+Block+6+Karachi' },
     ],
   },
 ]

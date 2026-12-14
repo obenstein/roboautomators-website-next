@@ -77,7 +77,7 @@ const Companies = () => {
             Our <span className='text-primary'>Clientele</span>
           </h2>
           <p className='text-gray-500 max-w-2xl mx-auto'>
-            Display logos of schools, institutions, and company partners who trust RoboAutomators.
+            Schools, institutions and organisations that trust RoboAutomators.
           </p>
         </motion.div>
         

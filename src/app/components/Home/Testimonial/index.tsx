@@ -85,13 +85,14 @@ const Testimonial = () => {
             Hear from students and parents who have transformed their robotics skills with our platform
           </p>
 
-          <motion.button
-            whileHover={{ scale: 1.05, boxShadow: '0 0 20px rgba(168, 85, 247, 0.4)' }}
-            whileTap={{ scale: 0.95 }}
-            className='btn-premium bg-gradient-to-r from-purple-500 to-pink-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition-all'
+          <a
+            href={`https://wa.me/923073744526?text=${encodeURIComponent("Hi RoboAutomators! I'd like to share my story.")}`}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='inline-block btn-premium bg-gradient-to-r from-purple-500 to-pink-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all'
           >
             Share Your Story
-          </motion.button>
+          </a>
         </motion.div>
 
         <VideoTestimonial />

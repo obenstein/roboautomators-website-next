@@ -30,7 +30,7 @@ const Banner = () => {
       {/* 40-60% Dark Overlay for Readability */}
       <div className="absolute inset-0 bg-black/50 z-0" />
 
-      <div className="relative px-6 lg:px-8 z-10 w-full">
+      <div className="relative px-6 lg:px-8 pt-24 pb-16 z-10 w-full">
         <div className="container mx-auto max-w-7xl">
           <div className="flex flex-col gap-8 text-center items-center">
             
@@ -52,49 +52,44 @@ const Banner = () => {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-wrap gap-6 justify-center mt-6"
+              className="flex flex-wrap gap-4 md:gap-6 justify-center mt-6"
             >
-              <Link href="/#courses-section">
-                <motion.button
-                  whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(35, 143, 196, 0.4)" }}
-                  whileTap={{ scale: 0.95 }}
-                  className="bg-primary text-white px-10 py-4 rounded-full font-bold text-xl shadow-2xl transition-all"
-                >
-                  Explore Courses
-                </motion.button>
+              <Link
+                href="/#courses-section"
+                className="bg-primary hover:bg-primary-dark text-white px-8 py-3.5 md:px-10 md:py-4 rounded-full font-bold text-lg md:text-xl shadow-2xl hover:scale-105 active:scale-95 transition-transform"
+              >
+                Explore Courses
               </Link>
 
-              <Link href="/registration">
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="glass-premium border-2 border-white/30 text-white px-10 py-4 rounded-full font-bold text-xl hover:bg-white/10 transition-all"
-                >
-                  Register Now
-                </motion.button>
+              <Link
+                href="/registration"
+                className="glass-premium border-2 border-white/30 text-white px-8 py-3.5 md:px-10 md:py-4 rounded-full font-bold text-lg md:text-xl hover:bg-white/10 hover:scale-105 active:scale-95 transition-transform"
+              >
+                Register Now
               </Link>
             </motion.div>
 
-            {/* Scroll Indicator */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1, duration: 1 }}
-              className="absolute bottom-10 left-1/2 -translate-x-1/2"
-            >
-              <div className="flex flex-col items-center gap-2">
-                <span className="text-white/50 text-xs uppercase tracking-widest">Scroll to explore</span>
-                <motion.div
-                  animate={{ y: [0, 10, 0] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <Icon icon="solar:mouse-minimalistic-bold-duotone" className="text-white/40 text-3xl" />
-                </motion.div>
-              </div>
-            </motion.div>
           </div>
         </div>
       </div>
+
+      {/* Scroll Indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1, duration: 1 }}
+        className="hidden sm:block absolute bottom-8 left-1/2 -translate-x-1/2 z-10 pointer-events-none"
+      >
+        <div className="flex flex-col items-center gap-2">
+          <span className="text-white/50 text-xs uppercase tracking-widest">Scroll to explore</span>
+          <motion.div
+            animate={{ y: [0, 10, 0] }}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            <Icon icon="solar:mouse-minimalistic-bold-duotone" className="text-white/40 text-3xl" />
+          </motion.div>
+        </div>
+      </motion.div>
     </section>
   );
 };

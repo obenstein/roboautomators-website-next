@@ -70,7 +70,7 @@ const Courses = () => {
                 {/* Content Section */}
                 <div className="p-8 flex flex-col flex-grow">
                   <div className="flex justify-between items-start mb-4">
-                    <h3 className="text-2xl font-bold text-gray-900">{course.course}</h3>
+                    <h3 className="text-2xl font-bold text-gray-900 md:min-h-[4rem]">{course.course}</h3>
                     
                   </div>
 
