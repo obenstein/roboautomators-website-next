@@ -3,6 +3,7 @@ import Hero from "@/app/components/Home/Hero";
 import Introduction from "@/app/components/Home/Introduction";
 import ImpactStats from "@/app/components/Home/ImpactStats";
 import Services from "@/app/components/Home/Services";
+import LMSShowcase from "@/app/components/Home/LMSShowcase";
 import Courses from "@/app/components/Home/Courses";
 import Companies from "@/app/components/Home/Companies";
 
@@ -22,6 +23,7 @@ export default function Home() {
       <Introduction />
       <ImpactStats />
       <Services />
+      <LMSShowcase />
       <Courses />
       <Highlights />
       <PartnerCompanies />

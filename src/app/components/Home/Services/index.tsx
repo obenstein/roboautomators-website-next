@@ -2,15 +2,28 @@
 import { motion } from 'framer-motion'
 import { Icon } from '@iconify/react'
 import Link from 'next/link'
+import { LMS_URL } from '@/app/config/links'
+
+type Service = {
+  title: string
+  description: string
+  icon: string
+  color: string
+  delay: number
+  href?: string
+  cta?: string
+}
 
 const Services = () => {
-  const services = [
+  const services: Service[] = [
     {
       title: 'Online Courses',
       description: 'Learn robotics and coding from home with live sessions, hands-on exercises, and STEM projects.',
       icon: 'solar:videocamera-record-bold-duotone',
       color: 'bg-blue-500',
       delay: 0.1,
+      href: LMS_URL,
+      cta: 'Explore Courses',
     },
     {
       title: 'After-School Programs',
@@ -18,6 +31,8 @@ const Services = () => {
       icon: 'solar:users-group-two-rounded-bold-duotone',
       color: 'bg-purple-500',
       delay: 0.2,
+      href: '/registration',
+      cta: 'Register Now',
     },
     {
       title: 'Summer & Winter Camps',
@@ -32,6 +47,8 @@ const Services = () => {
       icon: 'solar:buildings-bold-duotone',
       color: 'bg-orange-500',
       delay: 0.4,
+      href: '/registration',
+      cta: 'Register Now',
     },
   ]
 
@@ -46,35 +63,51 @@ const Services = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {services.map((service, index) => (
-            <Link key={index} href="/registration">
+          {services.map((service, index) => {
+            const card = (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: service.delay }}
-                whileHover={{ y: -10 }}
-                className="group relative flex flex-col items-center text-center p-8 rounded-[2rem] bg-gray-50 border border-gray-100/50 hover:bg-white hover:shadow-2xl hover:border-transparent transition-all duration-300 h-full"
+                whileHover={service.href ? { y: -10 } : undefined}
+                className={`group relative flex flex-col items-center text-center p-8 rounded-[2rem] bg-gray-50 border border-gray-100/50 transition-all duration-300 h-full ${
+                  service.href ? 'hover:bg-white hover:shadow-2xl hover:border-transparent' : ''
+                }`}
               >
-                <div className={`w-16 h-16 rounded-2xl ${service.color} flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                <div className={`w-16 h-16 rounded-2xl ${service.color} flex items-center justify-center mb-6 shadow-lg ${service.href ? 'group-hover:scale-110' : ''} transition-transform duration-300`}>
                   <Icon icon={service.icon} className="text-3xl text-white" />
                 </div>
-                
-                <h3 className="text-xl font-bold text-gray-900 mb-4 group-hover:text-primary transition-colors">
+
+                <h3 className={`text-xl font-bold text-gray-900 mb-4 transition-colors ${service.href ? 'group-hover:text-primary' : ''}`}>
                   {service.title}
                 </h3>
-                
+
                 <p className="text-gray-600 mb-6 leading-relaxed flex-grow">
                   {service.description}
                 </p>
 
-                <div className="flex items-center gap-2 text-primary font-bold text-sm group-hover:gap-4 transition-all">
-                  <span>Register Now</span>
-                  <Icon icon="solar:arrow-right-bold" />
-                </div>
+                {service.href && service.cta && (
+                  <div className="flex items-center gap-2 text-primary font-bold text-sm group-hover:gap-4 transition-all">
+                    <span>{service.cta}</span>
+                    <Icon icon="solar:arrow-right-bold" />
+                  </div>
+                )}
               </motion.div>
-            </Link>
-          ))}
+            )
+
+            if (!service.href) return <div key={index}>{card}</div>
+
+            return service.href.startsWith('http') ? (
+              <a key={index} href={service.href} target="_blank" rel="noopener noreferrer">
+                {card}
+              </a>
+            ) : (
+              <Link key={index} href={service.href}>
+                {card}
+              </Link>
+            )
+          })}
         </div>
       </div>
     </section>

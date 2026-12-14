@@ -6,21 +6,21 @@ const ImpactStats = () => {
   const stats = [
     {
       label: 'Students Trained',
-      value: '6,500+',
+      value: '7,500+',
       icon: 'solar:users-group-rounded-bold-duotone',
       color: 'text-blue-600',
       bgColor: 'bg-blue-50',
     },
     {
       label: 'Projects Completed',
-      value: '700+',
+      value: '750+',
       icon: 'solar:cup-first-bold-duotone',
       color: 'text-purple-600',
       bgColor: 'bg-purple-50',
     },
     {
       label: 'Courses Delivered',
-      value: '50+',
+      value: '60+',
       icon: 'solar:medal-star-bold-duotone',
       color: 'text-emerald-600',
       bgColor: 'bg-emerald-50',
