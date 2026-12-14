@@ -1,11 +1,16 @@
 'use client'
 import { motion } from 'framer-motion'
 import { Icon } from '@iconify/react'
-import { useState } from 'react'
-import Portal from '../../Common/Portal'
+import { useCallback, useState } from 'react'
+import VideoModal from '../../Common/Video/VideoModal'
+import VideoThumbnail from '../../Common/Video/VideoThumbnail'
+import PlayIcon from '../../Common/Video/PlayIcon'
+
+const ARY_VIDEO = 'https://kxl8iryehy.ufs.sh/f/7QpEUw0I9VQw7xIkuj0I9VQwzJvbSW6XUeMlhTtipjkRHNox'
 
 const Introduction = () => {
   const [isOpen, setIsOpen] = useState(false)
+  const close = useCallback(() => setIsOpen(false), [])
 
   return (
     <section id="about-us" className="py-24 bg-white overflow-hidden">
@@ -60,77 +65,43 @@ const Introduction = () => {
             transition={{ duration: 0.8 }}
             className="flex-1 w-full"
           >
-            <div 
-              className="relative group rounded-[2rem] overflow-hidden shadow-2xl cursor-pointer"
+            <button
+              type="button"
+              aria-label="Play video: Watch our journey on ARY News"
+              className="relative block w-full text-left group rounded-[2rem] overflow-hidden shadow-2xl cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50"
               onClick={() => setIsOpen(true)}
             >
-              {/* Static thumbnail — NO autoPlay video here.
-                  iOS Safari hard-caps simultaneous video decoders. Even one
-                  background autoPlay video on this section, combined with the
-                  three in Highlights, exceeds the cap and crashes the tab.
-                  The thumbnail gives the same visual effect without the GPU cost. */}
-              <div className="aspect-video relative bg-slate-800 border-4 border-white/20">
-                {/* Dark gradient thumbnail mimicking the video poster */}
-                <div className="absolute inset-0 bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center">
-                  <div className="text-center">
-                    <Icon icon="solar:play-circle-bold" className="text-white/30 text-8xl mb-4" />
-                    <p className="text-white/40 text-sm">Click to watch</p>
-                  </div>
-                </div>
+              <div className="aspect-video relative bg-slate-800">
+                <VideoThumbnail src={ARY_VIDEO} />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10 group-hover:via-black/10 transition-colors duration-500" />
 
-                <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors duration-500" />
-                
-                {/* Play Button Overlay */}
+                {/* Single play button */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <motion.div 
-                    whileHover={{ scale: 1.15 }}
-                    whileTap={{ scale: 0.9 }}
-                    className="w-20 h-20 bg-white/30 rounded-full flex items-center justify-center border-2 border-white/50 shadow-xl z-10"
-                  >
-                    <Icon icon="solar:play-bold" className="text-4xl text-white ml-1" />
-                  </motion.div>
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white/90 rounded-full flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300">
+                    <PlayIcon className="w-8 h-8 sm:w-9 sm:h-9 text-primary ml-1" />
+                  </div>
                 </div>
 
-                {/* Caption Badge — backdrop-blur-md removed, solid bg instead */}
-                <div className="absolute bottom-6 left-6 right-6">
-                  <div className="bg-black/60 p-5 rounded-2xl border border-white/20">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
-                      <span className="text-white/90 text-[10px] font-bold tracking-widest uppercase">Featured on National TV</span>
-                    </div>
-                    <h4 className="text-white font-bold text-lg">Watch our Journey on ARY News</h4>
-                    <p className="text-white/80 text-sm">Showcasing innovation and STEM excellence on Good Morning Pakistan.</p>
+                <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="w-2 h-2 bg-red-500 rounded-full" />
+                    <span className="text-white/90 text-[10px] font-bold tracking-widest uppercase">Featured on National TV</span>
                   </div>
+                  <p className="text-white font-bold text-base sm:text-lg">Watch our Journey on ARY News</p>
+                  <p className="text-white/80 text-sm hidden sm:block">Showcasing innovation and STEM excellence on Good Morning Pakistan.</p>
                 </div>
               </div>
-            </div>
+            </button>
           </motion.div>
 
         </div>
       </div>
 
-      {/* Video Modal — video element only mounts AFTER user taps play */}
-      {isOpen && (
-        <Portal>
-          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4">
-            <button 
-              onClick={() => setIsOpen(false)}
-              className="absolute top-10 right-10 text-white hover:text-primary transition-colors"
-            >
-              <Icon icon="solar:close-circle-bold" className="text-4xl" />
-            </button>
-            <div className="w-full max-w-5xl aspect-video bg-gray-800 rounded-3xl overflow-hidden shadow-2xl">
-              <video 
-                src="https://kxl8iryehy.ufs.sh/f/7QpEUw0I9VQw7xIkuj0I9VQwzJvbSW6XUeMlhTtipjkRHNox" 
-                className="w-full h-full" 
-                controls 
-                autoPlay
-                playsInline
-              />
-            </div>
-          </div>
-        </Portal>
-      )}
+      <VideoModal
+        src={isOpen ? ARY_VIDEO : null}
+        title="RoboAutomators on ARY News"
+        onClose={close}
+      />
     </section>
   )
 }

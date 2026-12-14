@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { HeaderItem } from '../../../../types/menu'
 
-const MobileHeaderLink: React.FC<{ item: HeaderItem; activeSection: string }> = ({ item, activeSection }) => {
+const MobileHeaderLink: React.FC<{ item: HeaderItem; activeSection: string; onNavigate?: () => void }> = ({ item, activeSection, onNavigate }) => {
   const pathname = usePathname()
   const isActive = item.href.startsWith('/#')
     ? pathname === '/' && activeSection === item.href.replace('/#', '')
@@ -19,7 +19,7 @@ const MobileHeaderLink: React.FC<{ item: HeaderItem; activeSection: string }> = 
     <div className='relative w-full'>
       <Link
         href={item.href}
-        onClick={item.submenu ? handleToggle : undefined}
+        onClick={item.submenu ? handleToggle : onNavigate}
         className={`flex items-center justify-between w-full py-2 text-base font-medium transition-base ${
           isActive ? 'text-primary font-bold' : 'text-black'
         } focus:outline-hidden`}>
@@ -52,6 +52,7 @@ const MobileHeaderLink: React.FC<{ item: HeaderItem; activeSection: string }> = 
               <Link
                 key={index}
                 href={subItem.href}
+                onClick={onNavigate}
                 className={`block py-2 text-sm transition-base ${
                   subIsActive ? 'text-primary font-bold' : 'text-gray-500 hover:text-black'
                 }`}>

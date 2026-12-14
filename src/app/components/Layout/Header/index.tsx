@@ -12,13 +12,17 @@ import Link from 'next/link'
 import { motion, AnimatePresence } from "framer-motion";
 import { LMS_URL } from '@/app/config/links'
 import { useCart } from '@/app/context/CartContext'
+import { usePathname } from 'next/navigation'
 
 const Header: React.FC = () => {
   const [headerData, setHeaderData] = useState<HeaderItem[]>([])
   const [activeSection, setActiveSection] = useState<string>('Home')
 
   const [navbarOpen, setNavbarOpen] = useState(false)
-  const [sticky, setSticky] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const pathname = usePathname()
+  // Only the home page has a dark hero behind the header; elsewhere use the solid style.
+  const sticky = scrolled || pathname !== '/'
   const [isSignInOpen, setIsSignInOpen] = useState(false)
   const [isSignUpOpen, setIsSignUpOpen] = useState(false)
   const { itemCount } = useCart()
@@ -71,7 +75,7 @@ const Header: React.FC = () => {
   }, [headerData])
 
   const handleScroll = useCallback(() => {
-    setSticky(window.scrollY >= 10)
+    setScrolled(window.scrollY >= 10)
     if (window.scrollY < 20) {
       setActiveSection('Home')
     }
@@ -136,7 +140,7 @@ const Header: React.FC = () => {
       <div>
         <div className='container mx-auto max-w-7xl px-4 flex items-center justify-between'>
           <div className="block">
-            <Logo />
+            <Logo light={!sticky} />
           </div>
         <nav className='hidden lg:flex grow items-center gap-8 justify-start ml-14'>
             {headerData.map((item, index) => (
@@ -194,18 +198,15 @@ const Header: React.FC = () => {
                 <Icon icon="solar:square-academic-cap-bold-duotone" className="text-xl md:text-2xl" />
                 LMS Login
               </a>
-               <Link href="/registration" className="hidden sm:flex flex-shrink-0">
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className={`glass-premium border-2 px-4 py-1.5 md:px-10 md:py-4 rounded-full font-bold text-sm md:text-xl transition-all whitespace-nowrap ${
-                    sticky
-                      ? 'border-primary/50 text-primary hover:bg-primary/10'
-                      : 'border-white/30 text-white hover:bg-white/10'
-                  }`}
-                >
-                  Register Now
-                </motion.button>
+               <Link
+                href="/registration"
+                className={`hidden sm:flex flex-shrink-0 glass-premium border-2 px-5 py-2 md:px-8 md:py-3 rounded-full font-bold text-sm md:text-lg whitespace-nowrap hover:scale-105 active:scale-95 transition-transform ${
+                  sticky
+                    ? 'border-primary/50 text-primary hover:bg-primary/10'
+                    : 'border-white/30 text-white hover:bg-white/10'
+                }`}
+              >
+                Register Now
               </Link>
             {isSignUpOpen && (
               <div className='fixed top-0 left-0 w-full h-full bg-black/50 flex items-center justify-center z-50'>
@@ -250,8 +251,9 @@ const Header: React.FC = () => {
         </AnimatePresence>
         <div
           ref={mobileMenuRef}
-          className={`lg:hidden fixed top-0 right-0  w-[300px] bg-white shadow-2xl transform transition-transform duration-500 ease-in-out h-dvh ${
-            navbarOpen ? 'translate-x-0' : 'translate-x-full'
+          aria-hidden={!navbarOpen}
+          className={`lg:hidden fixed top-0 right-0 w-[300px] max-w-[85vw] bg-white transform transition-[transform,visibility] duration-500 ease-in-out h-dvh ${
+            navbarOpen ? 'translate-x-0 visible shadow-2xl' : 'translate-x-full invisible'
           } z-50 flex flex-col`}>
           <div className='flex items-center justify-between p-6 border-b border-gray-50'>
             <div className="block">
@@ -266,20 +268,26 @@ const Header: React.FC = () => {
           </div>
           <nav className='flex-1 overflow-y-auto p-6 flex flex-col gap-2 h-full'>
             {headerData.map((item, index) => (
-              <MobileHeaderLink key={index} item={item} activeSection={activeSection} />
+              <MobileHeaderLink key={index} item={item} activeSection={activeSection} onNavigate={() => setNavbarOpen(false)} />
             ))}
             <div className='mt-8 flex flex-col gap-4 w-full'>
-              <a href={LMS_URL} target="_blank" rel="noopener noreferrer" onClick={() => setNavbarOpen(false)}>
-                <span className='w-full border-2 border-primary text-primary px-6 py-4 rounded-2xl font-bold flex items-center justify-center gap-2 active:scale-95 transition-all'>
-                  <Icon icon="solar:square-academic-cap-bold-duotone" className="text-2xl" />
-                  LMS Login
-                </span>
+              <a
+                href={LMS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setNavbarOpen(false)}
+                className='w-full border-2 border-primary text-primary px-6 py-4 rounded-2xl font-bold flex items-center justify-center gap-2 active:scale-95 transition-all'
+              >
+                <Icon icon="solar:square-academic-cap-bold-duotone" className="text-2xl" />
+                LMS Login
               </a>
-              <Link href="/registration" onClick={() => setNavbarOpen(false)}>
-                <button className='w-full bg-primary text-black px-6 py-4 rounded-2xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-all'>
-                  <Icon icon="solar:pen-new-square-bold-duotone" className="text-2xl" />
-                  Register Now
-                </button>
+              <Link
+                href="/registration"
+                onClick={() => setNavbarOpen(false)}
+                className='w-full bg-primary text-white px-6 py-4 rounded-2xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-all'
+              >
+                <Icon icon="solar:pen-new-square-bold-duotone" className="text-2xl" />
+                Register Now
               </Link>
             </div>
           </nav>

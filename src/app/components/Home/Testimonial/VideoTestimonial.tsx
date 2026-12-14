@@ -1,106 +1,66 @@
 'use client'
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useCallback, useState } from 'react'
+import { motion } from 'framer-motion'
 import { Icon } from '@iconify/react'
-import Portal from '../../Common/Portal'
+import VideoModal from '../../Common/Video/VideoModal'
+import VideoThumbnail from '../../Common/Video/VideoThumbnail'
+import PlayIcon from '../../Common/Video/PlayIcon'
+
+const STORY_VIDEO = 'https://kxl8iryehy.ufs.sh/f/7QpEUw0I9VQw3qHMqqr7bCXF1dG4BtVMu67eNmT8zaxIOoc3'
 
 const VideoTestimonial = () => {
   const [isOpen, setIsOpen] = useState(false)
+  const close = useCallback(() => setIsOpen(false), [])
 
   return (
-    <div className='mb-20 px-4 relative overflow-hidden'>
+    <div className='mb-16 px-4 relative'>
       <div className='max-w-4xl mx-auto'>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className='relative group cursor-pointer'
-          onClick={() => setIsOpen(true)}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6 }}
+          className='relative'
         >
-          {/* Static thumbnail — no autoPlay background video.
-              This + Introduction was causing 2 simultaneous background videos
-              before the Highlights section even loaded its 3 more.
-              iOS kills the tab when >1-2 video decoders run concurrently. */}
-          <div className='relative aspect-video rounded-[2rem] overflow-hidden bg-slate-900 shadow-2xl border-4 border-white/20 group-hover:scale-[1.02] transition-all duration-500'>
-            <div className='absolute inset-0 bg-gradient-to-br from-slate-700 via-slate-800 to-slate-900' />
-            
-            {/* Glass Overlay with Play Button */}
-            <div className='absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/5 transition-colors duration-500'>
-              <motion.div
-                whileHover={{ scale: 1.15 }}
-                whileTap={{ scale: 0.9 }}
-                className='w-24 h-24 rounded-full bg-white/30 flex items-center justify-center border-2 border-white/50 shadow-glow group-hover:shadow-glow-lg transition-all'
-              >
-                <Icon icon='solar:play-bold' className='text-white text-5xl ml-2' />
-              </motion.div>
+          <button
+            type='button'
+            aria-label='Play video: Student success story'
+            onClick={() => setIsOpen(true)}
+            className='relative block w-full text-left group aspect-video rounded-[2rem] overflow-hidden bg-slate-900 shadow-2xl cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50'
+          >
+            <VideoThumbnail src={STORY_VIDEO} />
+            <div className='absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10' />
+
+            {/* Single play button */}
+            <div className='absolute inset-0 flex items-center justify-center'>
+              <div className='w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-white/90 flex items-center justify-center shadow-glow group-hover:scale-110 transition-transform duration-300'>
+                <PlayIcon className='w-8 h-8 sm:w-11 sm:h-11 text-primary ml-1' />
+              </div>
             </div>
 
-            {/* Info Badge */}
-            <div className='absolute bottom-6 left-6 right-6 flex flex-col md:flex-row justify-between items-start md:items-end gap-4'>
-              <div className='glass-premium px-6 py-4 rounded-2xl flex flex-col gap-1'>
-                <div className='flex items-center gap-2'>
-                  <span className='w-2 h-2 bg-green-400 rounded-full animate-pulse' />
-                  <span className='text-white/90 text-xs font-bold tracking-widest uppercase'>Student Success Story</span>
-                </div>
-                <p className='text-white font-bold text-2xl'>Watch Excellence in Action</p>
-                <p className='text-white/70 text-sm'>Hear direct experiences from our global learners</p>
+            <div className='absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-col md:flex-row justify-between items-start md:items-end gap-3'>
+              <div className='flex flex-col gap-1'>
+                <span className='flex items-center gap-2 text-white/90 text-[10px] sm:text-xs font-bold tracking-widest uppercase'>
+                  <span className='w-2 h-2 bg-green-400 rounded-full' />
+                  Student Success Story
+                </span>
+                <span className='text-white font-bold text-lg sm:text-2xl'>Watch Excellence in Action</span>
+                <span className='text-white/75 text-sm hidden sm:block'>Hear directly from our students and parents</span>
               </div>
-              <div className='flex items-center gap-3 glass px-5 py-3 rounded-full'>
-                <div className='flex gap-0.5'>
+              <span className='hidden md:flex items-center gap-2 bg-black/40 border border-white/20 px-4 py-2 rounded-full'>
+                <span className='flex gap-0.5'>
                   {[...Array(5)].map((_, i) => (
-                    <Icon key={i} icon='solar:star-bold' className='text-yellow-400 text-lg' />
+                    <Icon key={i} icon='solar:star-bold' className='text-yellow-400 text-base' />
                   ))}
-                </div>
-                <span className='text-white text-xs font-bold tracking-wider'>TRUSTED BY 6k+ STUDENTS</span>
-              </div>
+                </span>
+                <span className='text-white text-xs font-bold tracking-wider'>TRUSTED BY 7,500+ STUDENTS</span>
+              </span>
             </div>
-          </div>
-
-          {/* Decorative static elements — no infinite animations on blur elements */}
-          <div className='absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br from-purple-500/30 to-pink-500/30 rounded-3xl -z-10 blur-2xl pointer-events-none' />
-          <div className='absolute -bottom-10 -left-10 w-40 h-40 bg-gradient-to-br from-blue-500/30 to-cyan-500/30 rounded-full -z-10 blur-2xl pointer-events-none' />
+          </button>
         </motion.div>
       </div>
 
-      {/* Lightbox — video element only mounts after user taps */}
-      <AnimatePresence>
-        {isOpen && (
-          <Portal>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className='fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/98 p-4 sm:p-8'
-              onClick={() => setIsOpen(false)}
-            >
-              <motion.div
-                initial={{ scale: 0.9, opacity: 0, y: 20 }}
-                animate={{ scale: 1, opacity: 1, y: 0 }}
-                exit={{ scale: 0.9, opacity: 0, y: 20 }}
-                className='relative w-full max-w-5xl aspect-video rounded-[2.5rem] overflow-hidden shadow-2xl'
-                onClick={(e) => e.stopPropagation()}
-              >
-                <video
-                  className='w-full h-full object-contain bg-black'
-                  src='https://kxl8iryehy.ufs.sh/f/7QpEUw0I9VQw3qHMqqr7bCXF1dG4BtVMu67eNmT8zaxIOoc3'
-                  controls
-                  autoPlay
-                  playsInline
-                />
-                <motion.button
-                  whileHover={{ scale: 1.1, rotate: 90 }}
-                  whileTap={{ scale: 0.9 }}
-                  className='absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors'
-                  onClick={() => setIsOpen(false)}
-                >
-                  <Icon icon='solar:close-bold' className='text-2xl' />
-                </motion.button>
-              </motion.div>
-            </motion.div>
-          </Portal>
-        )}
-      </AnimatePresence>
+      <VideoModal src={isOpen ? STORY_VIDEO : null} title='Student success story' onClose={close} />
     </div>
   )
 }

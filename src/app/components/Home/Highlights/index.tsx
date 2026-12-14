@@ -1,13 +1,18 @@
 'use client'
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useCallback, useState } from 'react'
+import { motion } from 'framer-motion'
 import { Icon } from '@iconify/react'
-import Portal from '../../Common/Portal'
+import VideoModal from '../../Common/Video/VideoModal'
+import VideoThumbnail from '../../Common/Video/VideoThumbnail'
+import PlayIcon from '../../Common/Video/PlayIcon'
+
+type EventVideo = { title: string; videoSrc: string; tag: string }
 
 const Highlights = () => {
-  const [selectedVideo, setSelectedVideo] = useState<string | null>(null)
+  const [selectedVideo, setSelectedVideo] = useState<EventVideo | null>(null)
+  const close = useCallback(() => setSelectedVideo(null), [])
 
-  const eventVideos = [
+  const eventVideos: EventVideo[] = [
     {
       title: 'Spark',
       videoSrc: 'https://kxl8iryehy.ufs.sh/f/7QpEUw0I9VQwRBPsf06iNBCnZ5WosTPzA04lYIj8mDtykr1O',
@@ -183,72 +188,33 @@ const Highlights = () => {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className='relative group cursor-pointer'
-                onClick={() => setSelectedVideo(event.videoSrc)}>
-                <div className='relative aspect-video rounded-3xl overflow-hidden bg-slate-900 border-2 border-gray-100 shadow-lg group-hover:shadow-2xl transition-all duration-500'>
-                  {/* Static gradient thumbnail replaces autoPlay background video.
-                      Previously, 3 videos here + 1 in Introduction + 1 in
-                      VideoTestimonial = 5 simultaneous decoders on page load.
-                      iOS Safari hard-crashes when >1-2 decoders run at once.
-                      Videos now load only when the user taps to open the lightbox. */}
-                  <div className='absolute inset-0 bg-gradient-to-br from-slate-600 to-slate-900 group-hover:from-slate-500 group-hover:to-slate-800 transition-all duration-500' />
-                  
-                  {/* Play Overlay */}
-                  <div className='absolute inset-0 bg-black/20 group-hover:bg-black/5 transition-colors duration-500 flex items-center justify-center'>
-                    <div className='w-16 h-16 rounded-full bg-white/20 border border-white/30 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300'>
-                      <Icon icon='solar:play-bold' className='text-white text-2xl ml-1' />
+                transition={{ duration: 0.5, delay: index * 0.1 }}>
+                <button
+                  type='button'
+                  aria-label={`Play video: ${event.title}`}
+                  onClick={() => setSelectedVideo(event)}
+                  className='relative block w-full text-left group aspect-video rounded-3xl overflow-hidden bg-slate-900 shadow-lg hover:shadow-2xl transition-shadow duration-500 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50'>
+                  <VideoThumbnail src={event.videoSrc} />
+                  <div className='absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent' />
+
+                  {/* Single play button */}
+                  <div className='absolute inset-0 flex items-center justify-center'>
+                    <div className='w-14 h-14 rounded-full bg-white/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300'>
+                      <PlayIcon className='w-6 h-6 text-primary ml-1' />
                     </div>
                   </div>
 
-                  {/* Tag & Title */}
                   <div className='absolute bottom-4 left-4 right-4'>
-                    <div className='glass-premium px-4 py-3 rounded-2xl'>
-                      <p className='text-white/70 text-[10px] font-bold tracking-widest uppercase mb-0.5'>{event.tag}</p>
-                      <p className='text-white font-bold text-lg'>{event.title}</p>
-                    </div>
+                    <p className='text-white/75 text-[10px] font-bold tracking-widest uppercase mb-0.5'>{event.tag}</p>
+                    <p className='text-white font-bold text-lg'>{event.title}</p>
                   </div>
-                </div>
+                </button>
               </motion.div>
             ))}
           </div>
         </div>
 
-        {/* Lightbox Modal */}
-        <AnimatePresence>
-          {selectedVideo && (
-            <Portal>
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className='fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/98 p-4 sm:p-20'
-                onClick={() => setSelectedVideo(null)}>
-                <motion.div
-                  initial={{ scale: 0.9, opacity: 0, y: 20 }}
-                  animate={{ scale: 1, opacity: 1, y: 0 }}
-                  exit={{ scale: 0.9, opacity: 0, y: 20 }}
-                  className='relative w-full max-w-6xl aspect-video rounded-3xl overflow-hidden shadow-2xl'
-                  onClick={(e) => e.stopPropagation()}>
-                  <video
-                    className='w-full h-full object-contain bg-black'
-                    src={selectedVideo}
-                    controls
-                    autoPlay
-                    playsInline
-                  />
-                  <motion.button
-                    whileHover={{ scale: 1.1, rotate: 90 }}
-                    whileTap={{ scale: 0.9 }}
-                    className='absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors'
-                    onClick={() => setSelectedVideo(null)}>
-                    <Icon icon='solar:close-bold' className='text-2xl' />
-                  </motion.button>
-                </motion.div>
-              </motion.div>
-            </Portal>
-          )}
-        </AnimatePresence>
+        <VideoModal src={selectedVideo?.videoSrc ?? null} title={selectedVideo?.title} onClose={close} />
       </div>
     </section>
   )
