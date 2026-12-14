@@ -11,7 +11,7 @@ import { FooterLinkType } from '@/app/types/footerlinks'
 const HeaderData: HeaderItem[] = [
   { label: 'Home', href: '/#Home' },
   { label: 'Registration', href: '/registration' },
-  { label: 'Products', href: '/#courses-section' },
+  { label: 'Products', href: '/products' },
   { label: 'Media', href: '/#highlights-section' },
   { label: 'About Us', href: '/#about-us' },
 ]
@@ -221,7 +221,7 @@ const FooterLinkData: FooterLinkType[] = [
     links: [
       { label: 'Home', href: '/#Home' },
       { label: 'Registration', href: '/registration' },
-      { label: 'Products', href: '/#courses-section' },
+      { label: 'Products', href: '/products' },
       { label: 'Media', href: '/#highlights-section' },
       { label: 'LMS Login', href: 'https://lms.roboautomators.com/' },
       { label: 'About Us', href: '/#about-us' },

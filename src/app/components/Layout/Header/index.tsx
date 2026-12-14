@@ -11,6 +11,7 @@ import { HeaderItem } from '@/app/types/menu'
 import Link from 'next/link'
 import { motion, AnimatePresence } from "framer-motion";
 import { LMS_URL } from '@/app/config/links'
+import { useCart } from '@/app/context/CartContext'
 
 const Header: React.FC = () => {
   const [headerData, setHeaderData] = useState<HeaderItem[]>([])
@@ -20,6 +21,7 @@ const Header: React.FC = () => {
   const [sticky, setSticky] = useState(false)
   const [isSignInOpen, setIsSignInOpen] = useState(false)
   const [isSignUpOpen, setIsSignUpOpen] = useState(false)
+  const { itemCount } = useCart()
 
 
   const signInRef = useRef<HTMLDivElement>(null)
@@ -169,6 +171,18 @@ const Header: React.FC = () => {
                 </div>
               </div>
             )}
+               {itemCount > 0 && (
+                <Link
+                  href="/cart"
+                  aria-label={`Cart, ${itemCount} item${itemCount === 1 ? '' : 's'}`}
+                  className={`relative flex-shrink-0 p-2 transition-colors hover:text-primary ${sticky ? 'text-black' : 'text-white'}`}
+                >
+                  <Icon icon="solar:cart-large-2-bold" className="text-2xl md:text-3xl" />
+                  <span className="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center">
+                    {itemCount}
+                  </span>
+                </Link>
+              )}
                <a
                 href={LMS_URL}
                 target="_blank"

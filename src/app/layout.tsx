@@ -6,6 +6,7 @@ import Footer from "@/app/components/Layout/Footer";
 import ScrollToTop from "@/app/components/ScrollToTop";
 import FloatingWhatsApp from "@/app/components/FloatingWhatsApp";
 import Aoscompo from "@/utils/aos";
+import { CartProvider } from "@/app/context/CartContext";
 
 export const metadata: Metadata = {
   title: "Roboautomators - Empowering Future Builders",
@@ -24,11 +25,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${font.className}`}>
-          <Aoscompo>
-            <Header />
-            {children}
-            <Footer />
-          </Aoscompo>
+          <CartProvider>
+            <Aoscompo>
+              <Header />
+              {children}
+              <Footer />
+            </Aoscompo>
+          </CartProvider>
           <FloatingWhatsApp />
           <ScrollToTop />
       </body>
