@@ -5,7 +5,6 @@ import { Icon } from '@iconify/react'
 import { useCart } from '@/app/context/CartContext'
 import { getProduct, deliveryFeeFor, formatPKR, DELIVERY_FEE_KARACHI } from '@/app/data/products'
 import ProductImage from '@/app/components/Products/ProductImage'
-import { ORDER_ENDPOINT } from '@/app/config/links'
 
 const emptyForm = {
   fullName: '',
@@ -19,12 +18,6 @@ const emptyForm = {
 
 const inputClass =
   'w-full px-5 py-3.5 rounded-2xl border-2 border-gray-100 focus:border-primary focus:outline-none transition-all bg-white'
-
-const makeOrderId = () => {
-  const d = new Date()
-  const pad = (n: number) => String(n).padStart(2, '0')
-  return `RA-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`
-}
 
 const CartPage = () => {
   const { lines, subtotal, setQuantity, removeFromCart, clearCart } = useCart()
@@ -48,33 +41,24 @@ const CartPage = () => {
       return
     }
 
-    const orderId = makeOrderId()
-    const fee = deliveryFeeFor(form.city)
-    const items = lines.map((l) => {
-      const p = getProduct(l.productId)!
-      return { name: p.shortName, unitPrice: p.price, quantity: l.quantity, lineTotal: p.price * l.quantity }
-    })
-
     setSubmitting(true)
     try {
-      // Same Google Apps Script the registration forms post to. no-cors means we
-      // cannot read the reply; a network failure still throws and is reported.
-      await fetch(ORDER_ENDPOINT, {
+      // The server prices the order from the catalogue and records it in the
+      // orders Google Sheet; it only answers ok once the row is written.
+      const res = await fetch('/api/orders', {
         method: 'POST',
-        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          program: 'Product Order',
-          orderId,
           ...form,
-          items: items.map((i) => `${i.name} x${i.quantity} @ ${i.unitPrice} = ${i.lineTotal}`).join('; '),
-          itemsJson: JSON.stringify(items),
-          subtotal,
-          deliveryFee: fee,
-          total: subtotal + fee,
-          placedAt: new Date().toISOString(),
+          lines: lines.map((l) => ({ productId: l.productId, quantity: l.quantity })),
         }),
       })
-      setPlacedOrderId(orderId)
+      const data = await res.json().catch(() => null)
+      if (!res.ok || !data?.ok) {
+        setError(data?.error || 'We could not place your order. Please try again.')
+        return
+      }
+      setPlacedOrderId(data.orderId)
       clearCart()
       setForm(emptyForm)
       window.scrollTo({ top: 0, behavior: 'smooth' })
