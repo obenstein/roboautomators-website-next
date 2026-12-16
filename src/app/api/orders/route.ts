@@ -1,10 +1,11 @@
 // src/app/api/orders/route.ts
 // Receives an order from the cart page, prices it from the product catalogue
-// (never from the browser), and records it as a row in the orders Google Sheet
-// through its Apps Script web app (google-apps-script/orders-sheet.gs).
+// (never from the browser), and sends it to the registration Apps Script, which
+// writes it to the "Orders" tab of the registration spreadsheet
+// (google-apps-script/orders-tab.gs).
 import { NextResponse } from 'next/server'
 import { getProduct, deliveryFeeFor } from '@/app/data/products'
-import { ORDER_SHEET_URL, LEGACY_ORDER_ENDPOINT } from '@/app/config/links'
+import { REGISTRATION_SCRIPT_URL } from '@/app/config/links'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,36 +32,16 @@ const makeOrderId = () => {
 
 const bad = (error: string, status = 400) => NextResponse.json({ ok: false, error }, { status })
 
-// Until the orders sheet web app is set up, keep sending orders to the
-// registration script as before so the shop never stops taking orders.
-async function sendToLegacy(payload: Record<string, unknown>) {
-  try {
-    const res = await fetch(LEGACY_ORDER_ENDPOINT, {
-      method: 'POST',
-      body: JSON.stringify({ program: 'Product Order', ...payload }),
-      redirect: 'follow',
-      cache: 'no-store',
-      signal: AbortSignal.timeout(20000),
-    })
-    return res.ok ? { ok: true as const } : { ok: false as const, error: `legacy replied ${res.status}` }
-  } catch (err) {
-    return { ok: false as const, error: err instanceof Error ? err.message : String(err) }
-  }
-}
-
 async function sendToSheet(payload: Record<string, unknown>) {
-  const url = process.env.ORDER_SHEET_URL || ORDER_SHEET_URL
-  if (!/^https?:\/\//.test(url)) return sendToLegacy(payload)
-  const secret = process.env.ORDER_SHEET_SECRET || ''
   let lastError = 'unknown error'
   // Two tries: Apps Script occasionally times out on a cold start. The script
   // ignores an Order ID it already has, so a retry never makes a duplicate row.
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const res = await fetch(url, {
+      const res = await fetch(REGISTRATION_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ ...payload, secret }),
+        body: JSON.stringify({ program: 'Product Order', ...payload }),
         redirect: 'follow',
         cache: 'no-store',
         signal: AbortSignal.timeout(20000),
@@ -70,11 +51,17 @@ async function sendToSheet(payload: Record<string, unknown>) {
       try {
         data = JSON.parse(text)
       } catch {
-        // Google sends an HTML page when the deployment is missing or private.
+        /* not JSON */
       }
-      if (res.ok && data?.ok) return { ok: true as const }
-      lastError = data?.error || `sheet replied ${res.status}: ${text.slice(0, 200)}`
-      if (data?.error === 'unauthorized') break
+      if (res.ok && data?.ok === true) return { ok: true as const }
+      if (res.ok && (data === null || typeof data.ok !== 'boolean')) {
+        // The script answered but without handleOrder's {"ok": true} reply,
+        // so orders-tab.gs is not hooked into its doPost yet. Keep taking the
+        // order (as the site did before) but leave a clear trace in the logs.
+        console.warn('Registration script reply was not from handleOrder; is orders-tab.gs set up?', text.slice(0, 200))
+        return { ok: true as const }
+      }
+      lastError = data?.error || `script replied ${res.status}: ${text.slice(0, 200)}`
     } catch (err) {
       lastError = err instanceof Error ? err.message : String(err)
     }

@@ -2,6 +2,7 @@
 import React, { useState } from 'react'
 import { Icon } from '@iconify/react'
 import { motion } from 'framer-motion'
+import { REGISTRATION_SCRIPT_URL } from '@/app/config/links'
 
 const RegistrationForm = () => {
   const [formData, setFormData] = useState({
@@ -30,7 +31,7 @@ const RegistrationForm = () => {
     try {
       // Use no-cors to bypass browser security blocks for Google Scripts
       // This is a "fire and forget" request that Google will receive perfectly
-      fetch('https://script.google.com/macros/s/AKfycbzbrxfg7Qu_MQn7TcnfPgB9j5d-cIUiLMCIsvp5mJMBZ9ZoMzTyEpVML81GB61ZQMf6/exec', {
+      fetch(REGISTRATION_SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
         body: JSON.stringify(formData),

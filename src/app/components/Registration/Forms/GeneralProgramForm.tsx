@@ -2,6 +2,7 @@
 import React, { useState } from 'react'
 import { Icon } from '@iconify/react'
 import { motion } from 'framer-motion'
+import { REGISTRATION_SCRIPT_URL } from '@/app/config/links'
 
 const GeneralProgramForm = () => {
   const [formData, setFormData] = useState({
@@ -28,7 +29,7 @@ const GeneralProgramForm = () => {
     setLoader(true)
     
     try {
-      fetch('https://script.google.com/macros/s/AKfycbzbrxfg7Qu_MQn7TcnfPgB9j5d-cIUiLMCIsvp5mJMBZ9ZoMzTyEpVML81GB61ZQMf6/exec', {
+      fetch(REGISTRATION_SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
         body: JSON.stringify({
