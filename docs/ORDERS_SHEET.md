@@ -1,48 +1,35 @@
-# Website orders → "Orders" tab of the registration sheet
+# Website orders → separate orders spreadsheet
 
-Product orders and registrations go to the same Google Sheet, but orders get
-their own **Orders** tab, so they never mix with registrations.
+Orders are kept in their own spreadsheet ("Product customers website"), on the
+**Orders** tab, apart from registrations.
 
 How it flows: the cart posts to `/api/orders` on the website. That route checks the
 details, prices the order from `src/app/data/products.ts` (so prices can't be changed
-in the browser), and sends it to the registration Apps Script with
-`program: 'Product Order'`. The script hands it to `handleOrder` (in
-`google-apps-script/orders-tab.gs`), which writes one row on the Orders tab and replies
-`{"ok": true}`. The customer only sees "Order Placed" after that reply. A retry never
-creates a duplicate row.
+in the browser), and sends it to the Apps Script web app on the orders spreadsheet
+(`google-apps-script/orders-sheet.gs`). The script writes one row and replies
+`{"ok": true}`. The customer only sees "Order Placed" after that reply; if the sheet
+can't be reached they see an error and can try again. A retry never creates a duplicate
+row.
 
-## One-time setup (about 3 minutes)
+## One-time setup (about 3 minutes, done by the sheet's owner)
 
-1. Open the **registration** Google Sheet, then **Extensions → Apps Script**.
-2. Click **+ → Script** next to "Files" and name it `orders-tab`. Paste the whole of
-   `google-apps-script/orders-tab.gs` into it. Save.
-3. Open the existing script file that has `function doPost(e)`. Add these two lines as
-   the first lines inside `doPost`:
+1. Open the orders spreadsheet, then **Extensions → Apps Script**.
+2. Replace everything in `Code.gs` with the whole of `google-apps-script/orders-sheet.gs`. Save.
+3. **Deploy → New deployment** → gear → **Web app**. Execute as **Me**, Who has access
+   **Anyone**. Click **Deploy** and approve the permissions (Advanced → Go to project).
+4. Copy the **Web app URL** (ends in `/exec`) and set it as `ORDERS_SCRIPT_URL` in
+   `src/app/config/links.ts` (or as the `ORDERS_SCRIPT_URL` env var in Vercel).
+5. Opening the URL in a browser should show `{"ok":true,"service":"roboautomators-orders"}`.
 
-   ```js
-   var data = JSON.parse(e.postData.contents)
-   if (data.program === 'Product Order') return handleOrder(data)
-   ```
+While `ORDERS_SCRIPT_URL` is empty, orders fall back to the registration script, which
+keeps only part of each order.
 
-   Save.
-4. **Deploy → Manage deployments**, click the pencil on the current deployment, set
-   **Version: New version**, and click **Deploy**. Approve permissions if asked.
-   Keep the same deployment: a *new deployment* would give a new URL.
-
-Nothing changes on the website: it already uses this script's URL
-(`REGISTRATION_SCRIPT_URL` in `src/app/config/links.ts`).
-
-Until step 4 is done, orders still reach the script but land wherever its registration
-code puts them, and the site logs a warning in Vercel ("is orders-tab.gs set up?").
-
-If the script is not opened from the sheet (a standalone script), set
-`ORDERS_SPREADSHEET_ID` at the top of `orders-tab.gs` to the sheet's ID.
+To change the script later: **Deploy → Manage deployments → pencil → Version: New
+version → Deploy**. That keeps the same URL.
 
 ## The Orders tab
 
 Columns: Order ID, Placed At (PKT), Status, Full Name, Mobile Number, Email, Country,
 City, Full Address, Postal Code, Items, Total Quantity, Subtotal, Delivery Fee, Total,
-Notes. The tab and header row are created on the first order.
-
-**Status** starts as `New` and has a dropdown (Payment details sent, Paid, Shipped,
-Delivered, Cancelled) for tracking each order by hand. **Notes** is free for your own use.
+Notes. **Status** has a dropdown (New, Payment details sent, Paid, Shipped, Delivered,
+Cancelled) for tracking each order by hand.

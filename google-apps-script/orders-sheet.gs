@@ -1,19 +1,18 @@
 /**
- * RoboAutomators website orders → "Orders" tab of the registration spreadsheet.
+ * RoboAutomators website orders → "Orders" tab of the orders spreadsheet
+ * ("Product customers website"), kept apart from registrations.
  *
- * Add this as a NEW file in the registration form's Apps Script project
- * (the script the website's registration forms already post to), then add one
- * line at the top of that script's doPost. Full steps: docs/ORDERS_SHEET.md.
+ * Paste this whole file into that spreadsheet's Apps Script editor
+ * (Extensions → Apps Script) and deploy it as a Web app.
+ * Full steps: docs/ORDERS_SHEET.md.
  *
- * Each website order becomes one row on the "Orders" tab, kept apart from the
- * registrations. The tab and header row are created on the first order.
- * The same Order ID is never written twice, so a retried request is safe.
+ * Each website order becomes one row. The same Order ID is never written
+ * twice, so a retried request is safe.
  */
 
 var ORDERS_TAB_NAME = 'Orders'
-// Leave empty when this script is opened from the registration sheet
-// (Extensions → Apps Script). If it is a standalone script, put the
-// registration spreadsheet's ID here (the long code in its URL).
+// Leave empty when this script is opened from the orders sheet
+// (Extensions → Apps Script). Only a standalone script needs the ID.
 var ORDERS_SPREADSHEET_ID = ''
 var ORDERS_TIME_ZONE = 'Asia/Karachi'
 
@@ -36,13 +35,9 @@ var ORDERS_HEADERS = [
   'Notes',
 ]
 
-/**
- * Call from the registration script's doPost, before anything else:
- *   var data = JSON.parse(e.postData.contents)
- *   if (data.program === 'Product Order') return handleOrder(data)
- */
-function handleOrder(order) {
+function doPost(e) {
   try {
+    var order = JSON.parse((e && e.postData && e.postData.contents) || '{}')
     if (!order.orderId) return ordersReply_({ ok: false, error: 'missing orderId' })
 
     var lock = LockService.getScriptLock()
@@ -83,6 +78,11 @@ function handleOrder(order) {
   } catch (err) {
     return ordersReply_({ ok: false, error: String(err) })
   }
+}
+
+// Open the web app URL in a browser to check the deployment works.
+function doGet() {
+  return ordersReply_({ ok: true, service: 'roboautomators-orders' })
 }
 
 function ordersSheet_() {
