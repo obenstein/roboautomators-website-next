@@ -1,11 +1,11 @@
 // src/app/api/orders/route.ts
 // Receives an order from the cart page, prices it from the product catalogue
-// (never from the browser), and sends it to the registration Apps Script, which
-// writes it to the "Orders" tab of the registration spreadsheet
-// (google-apps-script/orders-tab.gs).
+// (never from the browser), and sends it to the Apps Script on the separate
+// orders spreadsheet (google-apps-script/orders-sheet.gs), which writes one row
+// per order on its "Orders" tab.
 import { NextResponse } from 'next/server'
 import { getProduct, deliveryFeeFor } from '@/app/data/products'
-import { REGISTRATION_SCRIPT_URL } from '@/app/config/links'
+import { ORDERS_SCRIPT_URL, REGISTRATION_SCRIPT_URL } from '@/app/config/links'
 
 export const dynamic = 'force-dynamic'
 
@@ -33,12 +33,13 @@ const makeOrderId = () => {
 const bad = (error: string, status = 400) => NextResponse.json({ ok: false, error }, { status })
 
 async function sendToSheet(payload: Record<string, unknown>) {
+  const ordersUrl = process.env.ORDERS_SCRIPT_URL || ORDERS_SCRIPT_URL
   let lastError = 'unknown error'
   // Two tries: Apps Script occasionally times out on a cold start. The script
   // ignores an Order ID it already has, so a retry never makes a duplicate row.
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const res = await fetch(REGISTRATION_SCRIPT_URL, {
+      const res = await fetch(ordersUrl || REGISTRATION_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ program: 'Product Order', ...payload }),
@@ -54,11 +55,10 @@ async function sendToSheet(payload: Record<string, unknown>) {
         /* not JSON */
       }
       if (res.ok && data?.ok === true) return { ok: true as const }
-      if (res.ok && (data === null || typeof data.ok !== 'boolean')) {
-        // The script answered but without handleOrder's {"ok": true} reply,
-        // so orders-tab.gs is not hooked into its doPost yet. Keep taking the
-        // order (as the site did before) but leave a clear trace in the logs.
-        console.warn('Registration script reply was not from handleOrder; is orders-tab.gs set up?', text.slice(0, 200))
+      if (!ordersUrl && res.ok) {
+        // Orders sheet not connected yet: the registration script keeps only
+        // part of an order, so warn loudly in the Vercel logs.
+        console.warn('ORDERS_SCRIPT_URL is not set; order sent to the registration script instead.')
         return { ok: true as const }
       }
       lastError = data?.error || `script replied ${res.status}: ${text.slice(0, 200)}`
