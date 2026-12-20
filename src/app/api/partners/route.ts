@@ -26,6 +26,31 @@ const partners = [
     url: '#',
     description: 'Hosted specialized robotics sessions for WMO SPARK 4.0 (2025), introducing cutting-edge technology and engineering concepts to aspiring students.',
   },
+  {
+    name: 'Aga Khan Education Services',
+    logo: '/images/clients/logos/akesp-logo.png',
+    url: '#',
+  },
+  {
+    name: 'KYS Alkhidmat',
+    logo: '/images/partners/kys-alkhidmat.jpg',
+    url: '#',
+  },
+  {
+    name: "SPEC'26 (NED University)",
+    logo: '/images/partners/spec.jpg',
+    url: '#',
+  },
+  {
+    name: 'Textile Institute of Pakistan',
+    logo: '/images/partners/tip.png',
+    url: '#',
+  },
+  {
+    name: 'Habitt City',
+    logo: '/images/partners/habittcity.jpg',
+    url: '#',
+  },
 ]
 
 export async function GET() {

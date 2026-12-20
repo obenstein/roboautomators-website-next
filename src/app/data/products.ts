@@ -127,8 +127,7 @@ export const products: Product[] = [
       { group: 'Smart modules', item: 'Bluetooth module (HC-05)', quantity: '1' },
       { group: 'Smart modules', item: 'Car chassis (with motors and wheels)', quantity: '1' },
     ],
-    // Picture "to be shared" in the update document. Add the path here when it arrives.
-    images: [],
+    images: ['/images/products/advanced-arduino-robotics-kit.jpg'],
   },
 ]
 
