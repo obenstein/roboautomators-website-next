@@ -1,6 +1,6 @@
 /**
  * RoboAutomators website orders → "Orders" tab of the orders spreadsheet
- * ("Product customers website"), kept apart from registrations.
+ * kept apart from registrations.
  *
  * Paste this whole file into that spreadsheet's Apps Script editor
  * (Extensions → Apps Script) and deploy it as a Web app.
@@ -81,8 +81,10 @@ function doPost(e) {
 }
 
 // Open the web app URL in a browser to check the deployment works.
+// It also creates the Orders tab, so you can see it straight away.
 function doGet() {
-  return ordersReply_({ ok: true, service: 'roboautomators-orders' })
+  var sheet = ordersSheet_()
+  return ordersReply_({ ok: true, service: 'roboautomators-orders', tab: sheet.getName() })
 }
 
 function ordersSheet_() {

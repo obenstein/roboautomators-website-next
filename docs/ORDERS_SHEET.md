@@ -1,6 +1,6 @@
 # Website orders → separate orders spreadsheet
 
-Orders are kept in their own spreadsheet ("Product customers website"), on the
+Orders are kept in their own spreadsheet, on the
 **Orders** tab, apart from registrations.
 
 How it flows: the cart posts to `/api/orders` on the website. That route checks the
