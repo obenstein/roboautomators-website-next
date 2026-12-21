@@ -8,5 +8,6 @@ export const REGISTRATION_SCRIPT_URL =
 // Apps Script web app on the separate orders spreadsheet
 // (google-apps-script/orders-sheet.gs). /api/orders sends every order here.
 // The ORDERS_SCRIPT_URL environment variable on Vercel overrides it.
-// While empty, orders fall back to the registration script. Setup: docs/ORDERS_SHEET.md.
-export const ORDERS_SCRIPT_URL = ''
+// If emptied, orders fall back to the registration script. Setup: docs/ORDERS_SHEET.md.
+export const ORDERS_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbw7h6vdcuh0TKSl6JBLifUXYGoY1ENDyoXKA9Os4L4tQIy-pLyi2JhpZmQT3zFM635X/exec'
